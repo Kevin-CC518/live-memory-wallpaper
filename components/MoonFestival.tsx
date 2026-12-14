@@ -84,6 +84,19 @@ function FallingPetals() {
   );
 }
 
+const RABBIT_PARTS: Array<{
+  position: [number, number, number];
+  scale: [number, number, number];
+  rotation?: [number, number, number];
+}> = [
+  { position: [0, 0, 0], scale: [0.76, 0.94, 0.13] },
+  { position: [0.26, 0.92, 0.01], scale: [0.48, 0.48, 0.13] },
+  { position: [0.06, 1.68, 0], rotation: [0, 0, 0.18], scale: [0.16, 0.78, 0.08] },
+  { position: [0.47, 1.62, 0], rotation: [0, 0, -0.12], scale: [0.15, 0.72, 0.08] },
+  { position: [0.55, -0.66, 0], scale: [0.76, 0.28, 0.13] },
+  { position: [-0.7, 0.12, 0], scale: [0.25, 0.25, 0.1] },
+];
+
 function Rabbit({ mode }: MoonFestivalProps) {
   const groupRef = useRef<THREE.Group>(null);
   const previousMode = useRef(mode);
@@ -111,30 +124,30 @@ function Rabbit({ mode }: MoonFestivalProps) {
 
   return (
     <group ref={groupRef} position={[1.0, RABBIT_BASE_Y, 0.65]}>
-      <mesh scale={[0.76, 0.94, 0.13]}>
-        <sphereGeometry args={[1, 20, 14]} />
-        <meshBasicMaterial color="#142037" />
-      </mesh>
-      <mesh position={[0.26, 0.92, 0.01]} scale={[0.48, 0.48, 0.13]}>
-        <sphereGeometry args={[1, 18, 12]} />
-        <meshBasicMaterial color="#142037" />
-      </mesh>
-      <mesh position={[0.06, 1.68, 0]} rotation={[0, 0, 0.18]} scale={[0.16, 0.78, 0.08]}>
-        <sphereGeometry args={[1, 14, 10]} />
-        <meshBasicMaterial color="#142037" />
-      </mesh>
-      <mesh position={[0.47, 1.62, 0]} rotation={[0, 0, -0.12]} scale={[0.15, 0.72, 0.08]}>
-        <sphereGeometry args={[1, 14, 10]} />
-        <meshBasicMaterial color="#142037" />
-      </mesh>
-      <mesh position={[0.55, -0.66, 0]} scale={[0.76, 0.28, 0.13]}>
-        <sphereGeometry args={[1, 16, 10]} />
-        <meshBasicMaterial color="#142037" />
-      </mesh>
-      <mesh position={[-0.7, 0.12, 0]} scale={[0.25, 0.25, 0.1]}>
-        <sphereGeometry args={[1, 12, 8]} />
-        <meshBasicMaterial color="#142037" />
-      </mesh>
+      {RABBIT_PARTS.map((part, index) => (
+        <mesh
+          key={`glow-${index}`}
+          position={part.position}
+          rotation={part.rotation}
+          scale={part.scale.map((value) => value * 1.16) as [number, number, number]}
+        >
+          <sphereGeometry args={[1, 20, 14]} />
+          <meshBasicMaterial
+            color="#FFD875"
+            transparent
+            opacity={0.16}
+            depthWrite={false}
+            toneMapped={false}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
+      ))}
+      {RABBIT_PARTS.map((part, index) => (
+        <mesh key={`body-${index}`} position={part.position} rotation={part.rotation} scale={part.scale}>
+          <sphereGeometry args={[1, 20, 14]} />
+          <meshBasicMaterial color="#142037" />
+        </mesh>
+      ))}
       <mesh position={[0.5, 1.02, 0.15]}>
         <sphereGeometry args={[0.055, 10, 8]} />
         <meshBasicMaterial color="#FFD875" toneMapped={false} />

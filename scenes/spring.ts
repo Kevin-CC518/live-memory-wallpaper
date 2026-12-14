@@ -2,10 +2,10 @@ import { sampleText } from './initials';
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const CENTER_Y = 9;
+const CENTER_Y = 7.4;
 const TEXT_SIZE = 7.2;
 const TEXT_RATIO = 0.9;
-const FRAME_RADIUS = 5.5;
+const FRAME_RADIUS = 4.8;
 const DIAMOND_VERTICES = [
   [0, FRAME_RADIUS],
   [FRAME_RADIUS, 0],

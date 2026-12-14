@@ -38,7 +38,7 @@ export function buildPhotoSlots(layout: MemoryPhotoLayout): PhotoSlot[] {
       const level = Math.floor(index / 2);
       return {
         ...base,
-        position: [side * (1.35 + level * 0.34), 5.85 + level * 1.25 + (index % 2) * 0.22, 0.95 + Math.sin(index) * 0.35],
+        position: [side * (1.35 + level * 0.34), 2.65 + level * 1.18 + (index % 2) * 0.22, 0.95 + Math.sin(index) * 0.35],
         rotation: [0, side * -0.16, side * 0.035],
         size: [1.22, 0.98],
       };
@@ -49,7 +49,7 @@ export function buildPhotoSlots(layout: MemoryPhotoLayout): PhotoSlot[] {
       const column = index % 3;
       return {
         ...base,
-        position: [(column - 1) * 2.35, 6.15 + row * 2.0, 1.9],
+        position: [(column - 1) * 2.35, 2.4 + row * 1.75, 1.9],
         rotation: [0, 0, 0],
         size: [1.55, 1.25],
       };
@@ -62,7 +62,7 @@ export function buildPhotoSlots(layout: MemoryPhotoLayout): PhotoSlot[] {
       ...base,
       position: [
         Math.cos(angle) * radius,
-        9.3 + Math.sin(angle) * radius * 0.66,
+        6.4 + Math.sin(angle) * radius * 0.5,
         1.25 + Math.sin(angle * 0.55) * 0.75,
       ],
       rotation: [0, 0, angle + Math.PI / 2],

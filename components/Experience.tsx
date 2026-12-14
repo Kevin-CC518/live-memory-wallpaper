@@ -285,13 +285,13 @@ export const Experience: React.FC<ExperienceProps> = ({
         )}
         {sceneId === 'family-home' && <FamilyHome mode={mode} photos={uploadedPhotos} />}
         {sceneId === 'growth-tree' && (
-          <MemoryPhotos mode={mode} photos={uploadedPhotos} layout="growth-tree" frameColor="#8A6842" placeholderColor="#6B4A2A" />
+          <MemoryPhotos mode={mode} photos={uploadedPhotos} layout="growth-tree" frameColor="#8A6842" placeholderColor="#2F5A3E" />
         )}
         {sceneId === 'city-facade' && (
-          <MemoryPhotos mode={mode} photos={uploadedPhotos} layout="city-facade" frameColor="#6A8CA8" placeholderColor="#6B4A2F" />
+          <MemoryPhotos mode={mode} photos={uploadedPhotos} layout="city-facade" frameColor="#6A8CA8" placeholderColor="#1D3550" />
         )}
         {sceneId === 'galaxy' && (
-          <MemoryPhotos mode={mode} photos={uploadedPhotos} layout="galaxy" frameColor="#66508A" placeholderColor="#50345F" />
+          <MemoryPhotos mode={mode} photos={uploadedPhotos} layout="galaxy" frameColor="#66508A" placeholderColor="#3B2A5A" />
         )}
         {sceneId === 'skyline' && <SkylineCity mode={mode} cityId={cityId} />}
         {sceneId === 'spring' && <SpringFestival mode={mode} />}

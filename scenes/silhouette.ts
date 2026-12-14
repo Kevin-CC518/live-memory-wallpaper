@@ -3,6 +3,7 @@ import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
 const BASE_Y = 4.5;
 const HEAD_Y = 12.0;
+const OFFSET_Y = -2.4;
 const PERSON_CENTERS = [-2.75, 2.75] as const;
 
 export function buildSilhouetteShape({ count }: SceneBuildContext): SceneShape {
@@ -44,7 +45,7 @@ export function buildSilhouetteShape({ count }: SceneBuildContext): SceneShape {
     }
 
     targetPositions[i * 3] = x;
-    targetPositions[i * 3 + 1] = y;
+    targetPositions[i * 3 + 1] = y + OFFSET_Y;
     targetPositions[i * 3 + 2] += (Math.random() - 0.5) * 0.55;
   }
 

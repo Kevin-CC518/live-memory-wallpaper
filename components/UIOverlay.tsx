@@ -1,8 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { TreeMode } from '../types';
+import { getSceneTitle } from '../constants';
 
 interface UIOverlayProps {
   mode: TreeMode;
+  sceneId?: string;
   onToggle: () => void;
   onPhotosUpload: (photos: string[]) => void;
   hasPhotos: boolean;
@@ -16,8 +18,10 @@ interface UIOverlayProps {
   onOpenSettings: () => void;
 }
 
-export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUpload, hasPhotos, uploadedPhotos, isSharedView, gestureEnabled, onEnableGesture, onDisableGesture, isEnablingGesture, gestureError, onOpenSettings }) => {
+export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, sceneId, onToggle, onPhotosUpload, hasPhotos, uploadedPhotos, isSharedView, gestureEnabled, onEnableGesture, onDisableGesture, isEnablingGesture, gestureError, onOpenSettings }) => {
   const isFormed = mode === TreeMode.FORMED;
+  const isChristmasScene = !sceneId || sceneId === 'christmas';
+  const sceneTitle = getSceneTitle(sceneId);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isSharing, setIsSharing] = useState(false);
   const [shareLink, setShareLink] = useState<string>('');
@@ -234,7 +238,7 @@ export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUp
               'linear-gradient(90deg, var(--accent), var(--fg), var(--accent))',
           }}
         >
-          Merry Christmas
+          {sceneTitle}
         </h1>
       </header>
 
@@ -257,7 +261,9 @@ export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUp
           className="group px-6 py-3 border-2 border-[var(--accent)] bg-black/70 backdrop-blur-md overflow-hidden transition-all duration-500 hover:shadow-[0_0_30px_var(--accent)] hover:border-[#fff] hover:bg-[var(--accent-20)]"
         >
           <span className="relative z-10 font-serif text-base md:text-lg text-[var(--accent)] tracking-[0.1em] group-hover:text-white transition-colors whitespace-nowrap">
-            {mode === TreeMode.FORMED ? '✨ 释放魔法' : '🎄 重置圣诞树'}
+            {isFormed
+              ? (isChristmasScene ? '✨ 释放魔法' : '✨ 散去星尘')
+              : (isChristmasScene ? '🎄 重置圣诞树' : '✨ 重新成形')}
           </span>
         </button>
 

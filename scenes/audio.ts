@@ -1,8 +1,8 @@
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const CENTER_Y = 9;
-const GROUND_Y = 4.35;
+const CENTER_Y = 8.2;
+const GROUND_Y = 0.8;
 const HALO_RADII = [2.8, 3.35, 3.9] as const;
 
 function buildShape({ count }: SceneBuildContext): SceneShape {
@@ -25,7 +25,7 @@ function buildShape({ count }: SceneBuildContext): SceneShape {
       z = (Math.random() - 0.5) * 0.4;
     } else if (category < 0.86) {
       // 地面环形频谱柱的静态粒子底座
-      const radius = 5.8 + (Math.random() - 0.5) * 0.35;
+      const radius = 4.4 + (Math.random() - 0.5) * 0.35;
       x = Math.cos(theta) * radius;
       z = Math.sin(theta) * radius;
       y = GROUND_Y + Math.random() * 2.2;

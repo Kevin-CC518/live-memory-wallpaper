@@ -1,10 +1,10 @@
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const GROUND_Y = 4.3;
+const GROUND_Y = 1.5;
 const HALF_WIDTH = 4.0;
 const HALF_DEPTH = 1.8;
-const ROOF_Y = 15.3;
+const ROOF_Y = 9.3;
 
 function buildShape({ count }: SceneBuildContext): SceneShape {
   const chaosPositions = createChaosPositions(count);

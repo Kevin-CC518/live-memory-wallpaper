@@ -6,6 +6,26 @@ export const COLORS = {
   deepNight: '#020810',
 };
 
+export const SCENE_TITLES: Record<string, string> = {
+  christmas: 'Merry Christmas',
+  heart: 'With All My Heart',
+  initials: 'Our Story',
+  'family-home': 'Home Sweet Home',
+  skyline: 'City Lights',
+  spring: 'Happy New Year',
+  moon: 'Mid-Autumn',
+  birthday: 'Happy Birthday',
+  audio: 'Feel the Beat',
+  silhouette: 'Just the Two of Us',
+  'growth-tree': 'Growing Together',
+  'city-facade': 'Our City',
+  galaxy: 'Under the Stars',
+};
+
+export function getSceneTitle(sceneId?: string | null): string {
+  return (sceneId && SCENE_TITLES[sceneId]) || SCENE_TITLES.christmas;
+}
+
 export type ThemeId = 'iceBlue' | 'goldRed' | 'sapphire';
 
 export interface ThemePalette {

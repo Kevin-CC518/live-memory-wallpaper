@@ -1,7 +1,7 @@
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const CENTER_Y = 9;
+const CENTER_Y = 7.6;
 const MAX_WIDTH = 15;
 const MAX_HEIGHT = 6.5;
 const CANVAS_WIDTH = 1024;

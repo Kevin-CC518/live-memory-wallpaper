@@ -17,12 +17,12 @@ interface BirthdayCakeProps {
 const TIER_COLORS = ['#D9788D', '#F2C9A0', '#9FC8E8'] as const;
 const CANDLE_COLORS = ['#FF7B78', '#FFD166', '#75CDE8', '#C39BFF', '#FF9EC7'] as const;
 const BALLOONS = [
-  { position: [-5.5, 11.5, -1], color: '#FF7B78' },
-  { position: [-7, 9.8, -2], color: '#FFD166' },
-  { position: [-4.6, 14, -3], color: '#75CDE8' },
-  { position: [5.5, 11.8, -1], color: '#C39BFF' },
-  { position: [7, 10, -2], color: '#FF9EC7' },
-  { position: [4.8, 14.2, -3], color: '#FFD166' },
+  { position: [-5.5, 8.4, -1], color: '#FF7B78' },
+  { position: [-7, 7.4, -2], color: '#FFD166' },
+  { position: [-4.6, 10.2, -3], color: '#75CDE8' },
+  { position: [5.5, 8.7, -1], color: '#C39BFF' },
+  { position: [7, 7.6, -2], color: '#FF9EC7' },
+  { position: [4.8, 10.4, -3], color: '#FFD166' },
 ] as const;
 
 function Balloon({

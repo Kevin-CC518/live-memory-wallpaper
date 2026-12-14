@@ -7,14 +7,13 @@ function buildShape({ count }: SceneBuildContext): SceneShape {
   const targetPositions = new Float32Array(count * 3);
   const randoms = createRandomFactors(count);
 
-  const goldenRatio = (1 + Math.sqrt(5)) / 2;
   const { HEIGHT, MAX_RADIUS } = FOLIAGE;
 
   for (let i = 0; i < count; i++) {
-    const yNorm = i / count;
-    const y = yNorm * HEIGHT;
-    const currentRadius = MAX_RADIUS * (1 - yNorm);
-    const angle = 2 * Math.PI * goldenRatio * i;
+    const heightNorm = 1 - Math.cbrt(1 - Math.random());
+    const y = heightNorm * HEIGHT;
+    const currentRadius = MAX_RADIUS * (1 - heightNorm) * Math.sqrt(Math.random());
+    const angle = Math.random() * Math.PI * 2;
 
     targetPositions[i * 3] = Math.cos(angle) * currentRadius;
     targetPositions[i * 3 + 1] = y;

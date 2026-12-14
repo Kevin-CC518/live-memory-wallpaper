@@ -1,7 +1,7 @@
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const CENTER_Y = 9;
+const CENTER_Y = 7.2;
 const MOON_RADIUS = 4.75;
 const CRATERS = [
   { x: -1.55, y: 1.15, radius: 0.82 },

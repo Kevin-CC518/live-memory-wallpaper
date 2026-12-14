@@ -869,7 +869,7 @@ export const SkylineCity: React.FC<SkylineCityProps> = ({ mode, cityId }) => {
         color={city.landmark.glow}
       />
 
-      <Billboard position={[0, city.landmark.height + 0.95, 0]}>
+      <Billboard position={[-9.5, 8.4, 0]}>
         <mesh>
           <planeGeometry args={[4.4, 1.1]} />
           <meshBasicMaterial map={labelTexture} transparent depthWrite={false} toneMapped={false} />

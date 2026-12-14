@@ -80,11 +80,11 @@ export const FamilyHome: React.FC<FamilyHomeProps> = ({ mode, photos }) => {
             <mesh>
               <boxGeometry args={[2.2, 1.65, 0.12]} />
               <meshStandardMaterial
-                color="#b07a45"
-                roughness={0.7}
+                color="#6E5433"
+                roughness={0.75}
                 metalness={0.08}
-                emissive="#2a1608"
-                emissiveIntensity={0.4}
+                emissive="#3A2412"
+                emissiveIntensity={0.35}
               />
             </mesh>
             <mesh position={[0, 0, 0.07]}>
@@ -93,9 +93,11 @@ export const FamilyHome: React.FC<FamilyHomeProps> = ({ mode, photos }) => {
                 <meshBasicMaterial map={texture} toneMapped={false} />
               ) : (
                 <meshStandardMaterial
-                  color="#1b120c"
+                  color="#241610"
                   emissive="#d9a066"
-                  emissiveIntensity={0.15}
+                  emissiveIntensity={0.4}
+                  transparent
+                  opacity={0.55}
                 />
               )}
             </mesh>

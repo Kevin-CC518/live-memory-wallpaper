@@ -543,6 +543,7 @@ export default function App() {
       {!isWallpaperEngine && (
         <UIOverlay
           mode={mode}
+          sceneId={sceneId}
           onToggle={toggleMode}
           onPhotosUpload={handlePhotosUpload}
           hasPhotos={uploadedPhotos.length > 0}

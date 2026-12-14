@@ -2,6 +2,7 @@ import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
 const GROUND_Y = 4.3;
+const OFFSET_Y = -3.4;
 
 function buildShape({ count }: SceneBuildContext): SceneShape {
   const chaosPositions = createChaosPositions(count);
@@ -38,9 +39,9 @@ function buildShape({ count }: SceneBuildContext): SceneShape {
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       const radius = Math.cbrt(Math.random());
-      x = Math.sin(phi) * Math.cos(theta) * 5.2 * radius;
-      y = 11.7 + Math.cos(phi) * 3.25 * radius;
-      z = Math.sin(phi) * Math.sin(theta) * 3.0 * radius;
+      x = Math.sin(phi) * Math.cos(theta) * 4.6 * radius;
+      y = 10.4 + Math.cos(phi) * 2.6 * radius;
+      z = Math.sin(phi) * Math.sin(theta) * 2.8 * radius;
     } else {
       const angle = Math.random() * Math.PI * 2;
       const distance = 0.5 + Math.sqrt(Math.random()) * 4.2;
@@ -50,7 +51,7 @@ function buildShape({ count }: SceneBuildContext): SceneShape {
     }
 
     targetPositions[i * 3] = x;
-    targetPositions[i * 3 + 1] = y;
+    targetPositions[i * 3 + 1] = y + OFFSET_Y;
     targetPositions[i * 3 + 2] = z;
   }
 

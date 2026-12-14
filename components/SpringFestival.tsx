@@ -171,13 +171,13 @@ function DiamondBackdrop({ mode }: FestivalProps) {
   });
 
   return (
-    <group ref={groupRef} position={[0, 9, -0.9]} rotation={[0, 0, Math.PI / 4]}>
+    <group ref={groupRef} position={[0, 7.4, -0.9]} rotation={[0, 0, Math.PI / 4]}>
       <mesh>
-        <planeGeometry args={[7.85, 7.85]} />
+        <planeGeometry args={[6.7, 6.7]} />
         <meshStandardMaterial color="#D7A541" emissive="#FFCA55" emissiveIntensity={0.65} metalness={0.35} />
       </mesh>
       <mesh position={[0, 0, 0.025]}>
-        <planeGeometry args={[7.5, 7.5]} />
+        <planeGeometry args={[6.35, 6.35]} />
         <meshStandardMaterial color="#8E111B" emissive="#C51F26" emissiveIntensity={0.5} roughness={0.65} />
       </mesh>
     </group>
@@ -188,8 +188,8 @@ export const SpringFestival: React.FC<FestivalProps> = ({ mode }) => {
   return (
     <group>
       <DiamondBackdrop mode={mode} />
-      <Lantern position={[-6.8, 12, -0.3]} />
-      <Lantern position={[6.8, 12, -0.3]} />
+      <Lantern position={[-6.8, 9.8, -0.3]} />
+      <Lantern position={[6.8, 9.8, -0.3]} />
       <Fireworks mode={mode} />
     </group>
   );

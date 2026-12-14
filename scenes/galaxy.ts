@@ -1,7 +1,7 @@
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const CENTER_Y = 9.3;
+const CENTER_Y = 6.4;
 const TURNS = Math.PI * 4.5;
 
 function buildShape({ count }: SceneBuildContext): SceneShape {
@@ -22,7 +22,7 @@ function buildShape({ count }: SceneBuildContext): SceneShape {
       const radius = 0.65 + t * 9.4;
       const spread = (Math.random() - 0.5) * (0.25 + (1 - t) * 0.85);
       x = Math.cos(angle) * (radius + spread);
-      y = CENTER_Y + Math.sin(angle) * (radius + spread) * 0.66;
+      y = CENTER_Y + Math.sin(angle) * (radius + spread) * 0.5;
       z = Math.sin(angle * 0.55) * 0.75 + (Math.random() - 0.5) * (0.35 + t * 1.15);
     } else if (roll < 0.91) {
       const theta = Math.random() * Math.PI * 2;

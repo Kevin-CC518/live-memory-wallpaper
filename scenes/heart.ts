@@ -1,8 +1,8 @@
 import { createChaosPositions, createRandomFactors } from './shared';
 import type { SceneBuildContext, SceneDefinition, SceneShape } from './types';
 
-const CENTER_Y = 9;
-const SCALE = 0.34;
+const CENTER_Y = 3.2;
+const SCALE = 0.3;
 const HEART_CENTER_Y = -6;
 
 function buildShape({ count }: SceneBuildContext): SceneShape {

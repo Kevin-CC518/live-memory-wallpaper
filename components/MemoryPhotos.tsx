@@ -85,8 +85,10 @@ const MemoryPhotoItem: React.FC<MemoryPhotoItemProps> = ({ mode, slot, url, fram
           <meshStandardMaterial
             color={placeholderColor}
             emissive={placeholderColor}
-            emissiveIntensity={0.32}
-            roughness={0.65}
+            emissiveIntensity={0.55}
+            roughness={0.5}
+            transparent
+            opacity={0.42}
           />
         )}
       </mesh>

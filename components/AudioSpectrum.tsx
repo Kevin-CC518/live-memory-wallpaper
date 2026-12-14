@@ -14,9 +14,9 @@ type AudioStatus = 'disabled' | 'requesting' | 'active' | 'error';
 const BIN_COUNT = 128;
 const BAR_COUNT = 96;
 const WAVE_POINT_COUNT = 1536;
-const CENTER_Y = 9;
-const GROUND_Y = 4.35;
-const BAR_RADIUS = 5.8;
+const CENTER_Y = 8.2;
+const GROUND_Y = 0.8;
+const BAR_RADIUS = 4.4;
 
 const waveVertexShader = `
   uniform float uTime;
@@ -30,7 +30,7 @@ const waveVertexShader = `
   void main() {
     float spectrum = texture2D(uSpectrum, vec2(aBand, 0.5)).r;
     vec3 p = position;
-    vec2 radial = normalize(p.xy - vec2(0.0, 9.0));
+    vec2 radial = normalize(p.xy - vec2(0.0, 8.2));
     p.xy += radial * spectrum * (0.35 + aRandom * 0.35 + uBass * 0.18);
     p.z += sin(aBand * 32.0 - uTime * 2.0) * spectrum * 0.35;
     p.y += sin(aBand * 54.0 - uTime * 3.0) * 0.08;
@@ -246,7 +246,7 @@ export const AudioSpectrum: React.FC<AudioSpectrumProps> = ({ mode, enabled }) =
         const mirrored = normalized < 0.5 ? normalized * 2 : (1 - normalized) * 2;
         const band = Math.min(BIN_COUNT - 1, Math.floor(mirrored * (BIN_COUNT - 1)));
         const value = spectrumData[band] / 255;
-        const height = 0.35 + value * 5.8;
+        const height = 0.22 + value * 5.4;
         const angle = normalized * Math.PI * 2;
         dummy.position.set(Math.cos(angle) * BAR_RADIUS, GROUND_Y + height / 2, Math.sin(angle) * BAR_RADIUS);
         dummy.rotation.set(0, -angle, 0);
@@ -304,7 +304,7 @@ export const AudioSpectrum: React.FC<AudioSpectrumProps> = ({ mode, enabled }) =
       </group>
 
       {labelTexture && (
-        <Billboard position={[0, 14.7, 0]}>
+        <Billboard position={[0, -1.4, 0]}>
           <mesh>
             <planeGeometry args={[7.2, 1.35]} />
             <meshBasicMaterial map={labelTexture} transparent depthWrite={false} toneMapped={false} />
